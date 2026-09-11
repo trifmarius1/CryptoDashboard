@@ -104,9 +104,10 @@ test.describe('Charts & timeframes', () => {
     const fg = page.locator('#asset-fear-greed')
     await expect(fg).toBeVisible({ timeout: 30_000 })
     await expect(fg.getByText(/Fear & Greed/i)).toBeVisible()
-    await expect(fg.getByText(/Live pie gauge/i)).toBeVisible()
+    await expect(fg.getByText(/Market mood right now/i)).toBeVisible()
+    await expect(fg.getByText(/Mood over time/i)).toBeVisible()
     await expect(fg.locator('canvas').first()).toBeVisible({ timeout: 45_000 })
-    await expect(fg.locator('svg[role="img"]').first()).toBeVisible()
+    await expect(fg.locator('[role="img"]').first()).toBeVisible()
   })
 
   test('aggregate BTC.D card renders', async ({ page }) => {

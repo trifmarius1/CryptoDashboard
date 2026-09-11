@@ -5,12 +5,14 @@ import { MetricBadge } from './MetricBadge'
 
 function TickerChip({
   label,
+  hint,
   value,
   change,
   icon,
   tone = 'default',
 }: {
   label: string
+  hint: string
   value: string
   change?: number
   icon: ReactNode
@@ -18,11 +20,11 @@ function TickerChip({
 }) {
   const toneRing =
     tone === 'accent'
-      ? 'ring-accent/20 bg-accent/[0.06]'
+      ? 'ring-accent/25 bg-accent/[0.07]'
       : tone === 'amber'
-        ? 'ring-amber/20 bg-amber/[0.06]'
+        ? 'ring-amber/25 bg-amber/[0.07]'
         : tone === 'sky'
-          ? 'ring-sky-400/20 bg-sky-400/[0.06]'
+          ? 'ring-bullish/20 bg-bullish/[0.06]'
           : 'ring-border/50 bg-white/[0.03]'
 
   const iconTone =
@@ -31,30 +33,31 @@ function TickerChip({
       : tone === 'amber'
         ? 'bg-amber/15 text-amber'
         : tone === 'sky'
-          ? 'bg-sky-400/15 text-sky-300'
+          ? 'bg-bullish/15 text-bullish'
           : 'bg-white/[0.05] text-muted'
 
   return (
     <div
-      className={`pressable flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 ring-1 transition-all duration-300 hover:brightness-110 ${toneRing}`}
+      className={`pressable flex min-w-[min(100%,15.5rem)] shrink-0 snap-start items-center gap-2.5 rounded-2xl px-3 py-2.5 ring-1 transition-all duration-300 hover:brightness-110 sm:min-w-0 sm:flex-1 ${toneRing}`}
     >
       <span
-        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${iconTone}`}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${iconTone}`}
       >
         {icon}
       </span>
-      <div className="min-w-0">
-        <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
           {label}
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="font-mono text-sm font-semibold tabular-nums tracking-tight text-slate-50 sm:text-[15px]">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <span className="min-w-0 truncate font-mono text-sm font-semibold tabular-nums tracking-tight text-text sm:text-[15px]">
             {value}
           </span>
           {typeof change === 'number' && (
             <MetricBadge value={change} className="min-h-0 px-1.5 py-0 text-[10px]" />
           )}
         </div>
+        <div className="truncate text-[10px] text-muted/90">{hint}</div>
       </div>
     </div>
   )
@@ -67,6 +70,7 @@ export function HeaderTicker() {
   const items = [
     {
       label: 'Global MCap',
+      hint: 'All coins added together',
       value: data ? formatPrice(data.totalMarketCap) : '—',
       tone: 'accent' as const,
       icon: (
@@ -83,6 +87,7 @@ export function HeaderTicker() {
     },
     {
       label: 'BTC.D',
+      hint: 'Bitcoin’s share of crypto',
       value: data ? `${data.btcDominance.toFixed(1)}%` : '—',
       tone: 'amber' as const,
       icon: (
@@ -104,6 +109,7 @@ export function HeaderTicker() {
     },
     {
       label: 'S&P 500',
+      hint: 'US stock market index',
       value: data ? formatPrice(data.spxPrice) : '—',
       change: data?.spxChangePercent,
       tone: 'sky' as const,
@@ -122,6 +128,7 @@ export function HeaderTicker() {
     },
     {
       label: 'Fear & Greed',
+      hint: '0 fear → 100 greed',
       value: data ? `${data.fearGreed} · ${data.fearGreedLabel}` : '—',
       tone: 'default' as const,
       icon: (
@@ -145,28 +152,26 @@ export function HeaderTicker() {
   ]
 
   return (
-    <div className="relative border-t border-border/40 bg-surface-elevated/50">
+    <div className="relative border-t border-border/40 bg-surface-elevated/45">
       <div
-        className={`flex items-center gap-2 overflow-x-auto px-3 py-2.5 scrollbar-thin sm:px-4 lg:px-6 ${
+        className={`flex min-w-0 max-w-full items-stretch gap-2 overflow-x-auto px-3 py-2.5 scrollbar-thin snap-x snap-mandatory sm:px-4 lg:grid lg:grid-cols-4 lg:overflow-visible lg:snap-none lg:px-6 ${
           isLoading ? 'opacity-60' : ''
         }`}
         role="region"
         aria-label="Market ticker tape"
       >
-        <div className="flex min-w-max items-center gap-2">
-          {items.map((item) => (
-            <TickerChip key={item.label} {...item} />
-          ))}
-        </div>
+        {items.map((item) => (
+          <TickerChip key={item.label} {...item} />
+        ))}
 
         {isError && (
-          <span className="shrink-0 rounded-lg bg-amber/10 px-2.5 py-1.5 text-xs font-medium text-amber ring-1 ring-amber/25">
+          <span className="shrink-0 self-center rounded-lg bg-amber/10 px-2.5 py-1.5 text-xs font-medium text-amber ring-1 ring-amber/25 lg:col-span-4">
             Tape delayed — sources recovering
           </span>
         )}
-
-        {/* Live clock — desktop */}
-        <div className="ml-auto hidden shrink-0 items-center gap-2 pl-2 sm:flex">
+      </div>
+      {data && (
+        <div className="hidden items-center justify-end gap-2 px-6 pb-2 sm:flex">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bullish opacity-50" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-bullish" />
@@ -174,13 +179,11 @@ export function HeaderTicker() {
           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
             Live
           </span>
-          {data && (
-            <span className="font-mono text-[11px] text-muted/80">
-              {new Date(data.updatedAt).toLocaleTimeString()}
-            </span>
-          )}
+          <span className="font-mono text-[11px] text-muted/80">
+            {new Date(data.updatedAt).toLocaleTimeString()}
+          </span>
         </div>
-      </div>
+      )}
     </div>
   )
 }

@@ -42,16 +42,24 @@ export function AssetCard({
     [price, asset.unit, asset.isPercent],
   )
 
+  const unitHint =
+    asset.unit === '%'
+      ? 'Share of the market'
+      : asset.unit === 'BTC'
+        ? 'Priced in Bitcoin'
+        : asset.unit === 'INDEX'
+          ? 'Score from 0 to 100'
+          : 'Price in US dollars'
+
   return (
     <article
       id={`asset-${asset.id}${idSuffix ? `-${idSuffix}` : ''}`}
-      className="card-lift @container rounded-2xl border border-border/70 bg-surface-card/90 p-3 shadow-card backdrop-blur-md sm:p-4"
-      style={{ contentVisibility: 'auto', containIntrinsicSize: '0 420px' }}
+      className="card-lift @container min-w-0 max-w-full overflow-x-hidden rounded-[1.25rem] border border-border/70 bg-surface-card/92 p-3 shadow-card backdrop-blur-md sm:p-4"
     >
-      <header className="mb-3 flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate text-base font-semibold tracking-tight text-slate-50 sm:text-lg">
+      <header className="mb-3 flex min-w-0 flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h3 className="min-w-0 truncate font-display text-base font-semibold tracking-tight text-text sm:text-lg">
               {asset.name}
             </h3>
             <span className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11px] font-medium text-muted sm:text-xs">
@@ -63,46 +71,50 @@ export function AssetCard({
               </span>
             )}
           </div>
-          {asset.description && (
-            <p className="mt-0.5 max-w-prose text-xs text-muted sm:text-[13px]">
-              {asset.description}
-            </p>
-          )}
+          <p className="mt-0.5 max-w-prose text-xs text-muted sm:text-[13px]">
+            {asset.description ?? unitHint}
+          </p>
         </div>
 
-        <div className="flex flex-col items-end gap-1">
-          <div className="flex items-center gap-1.5">
+        <div className="flex min-w-0 flex-col items-end gap-1">
+          <div className="flex max-w-full items-center gap-1.5">
             {onRemove && (
               <button
                 type="button"
                 onClick={onRemove}
-                className="pressable min-h-9 min-w-9 rounded-lg text-muted hover:bg-bearish/10 hover:text-bearish"
+                className="pressable min-h-9 min-w-9 shrink-0 rounded-lg text-muted hover:bg-bearish/10 hover:text-bearish"
                 aria-label={`Remove ${asset.symbol} from dashboard`}
                 title="Remove from dashboard"
               >
                 ×
               </button>
             )}
-            <span className="font-mono text-xl font-bold tabular-nums tracking-tight text-slate-50 sm:text-2xl">
+            <span className="max-w-full truncate font-mono text-xl font-bold tabular-nums tracking-tight text-text sm:text-2xl">
               {priceLabel}
             </span>
           </div>
-          <MetricBadge value={changePct} />
+          {asset.id !== 'fear-greed' && (
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+                24h
+              </span>
+              <MetricBadge value={changePct} />
+            </div>
+          )}
         </div>
       </header>
 
-      {/* Equity extras: 52-week range */}
       {asset.category === 'equity' && quote?.high52w != null && quote.low52w != null && (
-        <div className="mb-3 grid grid-cols-2 gap-2 rounded-xl bg-surface-elevated/60 p-2.5 text-xs sm:text-sm">
-          <div>
+        <div className="mb-3 grid grid-cols-2 gap-2 rounded-2xl bg-surface-elevated/60 p-2.5 text-xs sm:text-sm">
+          <div className="min-w-0">
             <div className="text-muted">52-Week High</div>
-            <div className="font-mono font-semibold tabular-nums text-bullish">
+            <div className="truncate font-mono font-semibold tabular-nums text-bullish">
               {formatPrice(quote.high52w)}
             </div>
           </div>
-          <div className="text-right">
+          <div className="min-w-0 text-right">
             <div className="text-muted">52-Week Low</div>
-            <div className="font-mono font-semibold tabular-nums text-bearish">
+            <div className="truncate font-mono font-semibold tabular-nums text-bearish">
               {formatPrice(quote.low52w)}
             </div>
           </div>
@@ -112,21 +124,26 @@ export function AssetCard({
       <OfflineBanner status={data?.status} className="mb-2" />
 
       {asset.id === 'fear-greed' ? (
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] lg:items-stretch">
-          <InteractiveChart
-            candles={data?.candles ?? []}
-            timeframe={timeframe}
-            onTimeframeChange={setTimeframe}
-            preferLine={asset.preferLine}
-            isPercent={asset.isPercent}
-            unit={asset.unit}
-            showVolume={false}
-            showSMA={false}
-            height={compact ? 280 : 340}
-            loading={isLoading || (isFetching && !data)}
-            className="min-w-0"
-          />
-          <FearGreedPie value={price} size={compact ? 200 : 230} />
+        <div className="grid min-w-0 gap-4">
+          <FearGreedPie value={price} />
+          <div className="min-w-0">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+              Mood over time
+            </p>
+            <InteractiveChart
+              candles={data?.candles ?? []}
+              timeframe={timeframe}
+              onTimeframeChange={setTimeframe}
+              preferLine={asset.preferLine}
+              isPercent={asset.isPercent}
+              unit={asset.unit}
+              showVolume={false}
+              showSMA={false}
+              height={compact ? 220 : 260}
+              loading={isLoading || (isFetching && !data)}
+              className="min-w-0"
+            />
+          </div>
         </div>
       ) : (
         <InteractiveChart
@@ -141,7 +158,7 @@ export function AssetCard({
           shemitahOverlay={shemitahCapable}
           shemitahEnabled={shemitahOn}
           onToggleShemitah={setShemitahOn}
-          height={compact ? 260 : 320}
+          height={compact ? 240 : 300}
           loading={isLoading || (isFetching && !data)}
         />
       )}

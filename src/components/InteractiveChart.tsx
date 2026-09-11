@@ -92,22 +92,22 @@ export function InteractiveChart({
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
         textColor: COLORS.muted,
-        fontFamily: 'Inter, system-ui, sans-serif',
+        fontFamily: 'Outfit, system-ui, sans-serif',
         fontSize: 11,
         attributionLogo: false,
       },
       grid: {
-        vertLines: { color: 'rgba(30, 37, 51, 0.65)' },
-        horzLines: { color: 'rgba(30, 37, 51, 0.65)' },
+        vertLines: { color: 'rgba(61, 54, 46, 0.7)' },
+        horzLines: { color: 'rgba(61, 54, 46, 0.7)' },
       },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: {
-          color: 'rgba(59, 130, 246, 0.45)',
+          color: 'rgba(255, 122, 69, 0.45)',
           labelBackgroundColor: COLORS.accent,
         },
         horzLine: {
-          color: 'rgba(59, 130, 246, 0.45)',
+          color: 'rgba(255, 122, 69, 0.45)',
           labelBackgroundColor: COLORS.accent,
         },
       },
@@ -241,14 +241,14 @@ export function InteractiveChart({
 
     if (showSMA && !preferLine) {
       sma50Ref.current = chart.addSeries(LineSeries, {
-        color: '#60A5FA',
+        color: '#7EB6FF',
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
         crosshairMarkerVisible: false,
       })
       sma200Ref.current = chart.addSeries(LineSeries, {
-        color: '#F59E0B',
+        color: '#F0B429',
         lineWidth: 1,
         priceLineVisible: false,
         lastValueVisible: false,
@@ -284,8 +284,8 @@ export function InteractiveChart({
           value: c.volume ?? 0,
           color:
             c.close >= c.open
-              ? 'rgba(0, 192, 135, 0.35)'
-              : 'rgba(255, 59, 48, 0.35)',
+              ? 'rgba(61, 220, 151, 0.35)'
+              : 'rgba(255, 107, 122, 0.35)',
         }))
         volumeRef.current.setData(vols)
       }
@@ -409,22 +409,22 @@ export function InteractiveChart({
   }, [paintShemitah, ready])
 
   const style: CSSProperties = {
-    height: typeof height === 'number' ? `${height}px` : height,
-    minHeight: 220,
+    height: typeof height === 'number' ? `clamp(200px, 42vw, ${height}px)` : height,
+    minHeight: 200,
   }
 
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <TimeframeSelector value={timeframe} onChange={onTimeframeChange} />
+    <div className={`flex min-w-0 flex-col gap-2 ${className}`}>
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+        <TimeframeSelector value={timeframe} onChange={onTimeframeChange} className="min-w-0 flex-1" />
         <div className="flex flex-wrap items-center gap-2">
           {showSMA && !preferLine && (
             <div className="hidden items-center gap-3 text-[10px] text-muted sm:flex sm:text-xs">
               <span className="inline-flex items-center gap-1">
-                <i className="inline-block h-0.5 w-3 rounded bg-sky-400" /> SMA 50
+                <i className="inline-block h-0.5 w-3 rounded bg-[#7EB6FF]" /> SMA 50
               </span>
               <span className="inline-flex items-center gap-1">
-                <i className="inline-block h-0.5 w-3 rounded bg-amber-400" /> SMA 200
+                <i className="inline-block h-0.5 w-3 rounded bg-amber" /> SMA 200
               </span>
             </div>
           )}
@@ -432,10 +432,10 @@ export function InteractiveChart({
             <button
               type="button"
               onClick={() => onToggleShemitah(!shemitahEnabled)}
-              className={`min-h-11 min-w-11 touch-manipulation rounded-lg px-3 text-xs font-semibold ring-1 transition-colors ${
+              className={`min-h-11 min-w-11 touch-manipulation rounded-xl px-3 text-xs font-semibold ring-1 transition-colors ${
                 shemitahEnabled
-                  ? 'bg-amber-500/20 text-amber-300 ring-amber-500/40'
-                  : 'bg-surface-elevated text-muted ring-border hover:text-slate-100'
+                  ? 'bg-amber/20 text-amber ring-amber/40'
+                  : 'bg-surface-elevated text-muted ring-border hover:text-text'
               }`}
               aria-pressed={shemitahEnabled}
             >
@@ -446,7 +446,7 @@ export function InteractiveChart({
       </div>
 
       <div
-        className="relative overflow-hidden rounded-xl bg-surface-elevated/40 ring-1 ring-border/60"
+        className="relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl bg-surface-elevated/40 ring-1 ring-border/60"
         style={style}
       >
         {loading && (
@@ -454,7 +454,7 @@ export function InteractiveChart({
             <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
           </div>
         )}
-        <div ref={containerRef} className="h-full w-full touch-none" />
+        <div ref={containerRef} className="h-full w-full max-w-full touch-none" />
       </div>
     </div>
   )

@@ -38,7 +38,6 @@ export function Dashboard() {
 
   const navigate = useCallback(
     (next: NavSection, assetId?: string) => {
-      // Jump-to-asset always lands on full dashboard (not Macro-only feed).
       if (assetId) {
         setSection('dashboard')
         setTimeout(() => scrollToAsset(assetId), 60)
@@ -47,7 +46,6 @@ export function Dashboard() {
 
       setSection(next)
 
-      // Keep URL hash in sync for shareable section links.
       try {
         if (next === 'dashboard') {
           const { pathname, search } = window.location
@@ -61,7 +59,6 @@ export function Dashboard() {
 
       requestAnimationFrame(() => {
         if (next === 'macro') {
-          // Macro desk opens on equity benchmarks (first visible block).
           document
             .getElementById('section-equity')
             ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -92,22 +89,26 @@ export function Dashboard() {
     }).filter((g) => g.assets.length)
   }, [custom])
 
-  const sectionTitle: Record<NavSection, { title: string; subtitle: string }> = {
+  const sectionTitle: Record<NavSection, { title: string; subtitle: string; lede: string }> = {
     dashboard: {
       title: 'Market Overview',
       subtitle: 'Live crypto, equity benchmarks & aggregates',
+      lede: 'The big number on each card is the current price. Green means it went up in the last 24 hours. Red means it went down. Use Hours / Days / Years under a chart to zoom.',
     },
     macro: {
       title: 'Macro Desk',
       subtitle: 'S&P 500 correlation and market-cap structure',
+      lede: 'This page compares crypto to the S&P 500 stock index and shows how large the whole crypto market is.',
     },
     portfolio: {
       title: 'Live Portfolio',
       subtitle: 'Holdings · USD/EUR valuation · local backup',
+      lede: 'Add how much you hold. Totals stay on this device — nothing is sent to a server.',
     },
     shemitah: {
       title: 'Shemitah Cycles',
       subtitle: 'Seven-year sabbatical market intelligence',
+      lede: 'Historical 7-year bands on Bitcoin and the S&P 500. Educational only — not a forecast or advice.',
     },
   }
 
@@ -115,14 +116,17 @@ export function Dashboard() {
   const showMarketFeed = section === 'dashboard' || section === 'macro'
 
   return (
-    <div className="relative flex min-h-dvh text-slate-100">
-      {/* Ambient depth orbs — visionary backdrop without cluttering content */}
+    <div className="relative flex min-h-dvh w-full max-w-[100vw] overflow-x-hidden text-text">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <div
-        className="ambient-orb pointer-events-none fixed left-[20%] top-[12%] h-64 w-64 rounded-full bg-accent/10 blur-3xl"
+        className="ambient-orb pointer-events-none fixed left-[18%] top-[10%] h-56 w-56 rounded-full bg-accent/12 blur-3xl"
         aria-hidden
       />
       <div
-        className="ambient-orb pointer-events-none fixed bottom-[10%] right-[8%] h-72 w-72 rounded-full bg-sky-500/10 blur-3xl"
+        className="ambient-orb pointer-events-none fixed bottom-[8%] right-[6%] h-64 w-64 rounded-full bg-amber/10 blur-3xl"
         style={{ animationDelay: '2.5s' }}
         aria-hidden
       />
@@ -136,11 +140,18 @@ export function Dashboard() {
       />
 
       <div className="relative z-[1] flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border/40 bg-surface/75 backdrop-blur-2xl">
-          <div className="flex min-h-14 items-center gap-3 px-3 py-2 sm:px-4 lg:px-6">
+        <header className="sticky top-0 z-30 border-b border-border/40 bg-surface/80 backdrop-blur-2xl">
+          <div
+            className="flex min-h-14 items-center gap-3 px-3 py-2 sm:px-4 lg:px-6"
+            style={{
+              paddingLeft: 'max(0.75rem, env(safe-area-inset-left))',
+              paddingRight: 'max(0.75rem, env(safe-area-inset-right))',
+              paddingTop: 'max(0.25rem, env(safe-area-inset-top))',
+            }}
+          >
             <button
               type="button"
-              className="pressable flex min-h-11 min-w-11 touch-manipulation items-center justify-center rounded-xl bg-white/[0.04] text-slate-200 ring-1 ring-border/70 hover:bg-white/[0.07] lg:hidden"
+              className="pressable flex min-h-11 min-w-11 touch-manipulation items-center justify-center rounded-2xl bg-white/[0.04] text-text ring-1 ring-border/70 hover:bg-white/[0.07] lg:hidden"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation"
             >
@@ -159,12 +170,12 @@ export function Dashboard() {
             </div>
 
             <div className="min-w-0 flex-1 animate-fade-in" key={section}>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-[15px] font-extrabold tracking-tight text-slate-50 sm:text-base">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <h1 className="font-display min-w-0 truncate text-[1.05rem] font-semibold tracking-tight text-text sm:text-xl">
                   {heading.title}
                 </h1>
-                <span className="hidden rounded-full bg-gradient-to-r from-accent/15 to-sky-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent ring-1 ring-accent/25 sm:inline">
-                  Vision 2026
+                <span className="hidden rounded-full bg-accent/12 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent ring-1 ring-accent/25 sm:inline">
+                  Easy read
                 </span>
               </div>
               <p className="hidden truncate text-[12px] font-medium text-muted sm:block">
@@ -172,11 +183,11 @@ export function Dashboard() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => navigate('portfolio')}
-                className="pressable hidden min-h-10 items-center gap-1.5 rounded-full bg-accent/10 px-3 text-[11px] font-bold text-accent ring-1 ring-accent/30 hover:bg-accent/20 md:inline-flex xl:hidden"
+                className="pressable hidden min-h-10 items-center gap-1.5 rounded-full bg-accent px-3 text-[11px] font-bold text-ink hover:brightness-110 md:inline-flex xl:hidden"
               >
                 Portfolio
               </button>
@@ -198,16 +209,25 @@ export function Dashboard() {
         </header>
 
         <main
-          className="page-enter flex-1 overflow-x-hidden px-3 pb-24 pt-5 sm:px-4 sm:pt-6 lg:px-6 lg:pb-8"
+          id="main-content"
+          className="page-enter min-w-0 max-w-full flex-1 overflow-x-hidden px-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-5 sm:px-4 sm:pt-6 lg:px-6 lg:pb-8"
           key={`main-${section}`}
-          style={{ minHeight: 'calc(100dvh - 7rem)' }}
+          style={{
+            minHeight: 'calc(100dvh - 7rem)',
+            paddingLeft: 'max(0.75rem, env(safe-area-inset-left))',
+            paddingRight: 'max(0.75rem, env(safe-area-inset-right))',
+          }}
         >
+          <p className="mb-5 max-w-3xl text-sm leading-relaxed text-text-secondary">
+            {heading.lede}
+          </p>
+
           {section === 'shemitah' ? (
             <ShemitahWidget />
           ) : section === 'portfolio' ? (
             <PortfolioTracker variant="page" />
           ) : (
-            <div className="space-y-8">
+            <div className="space-y-9">
               {showMarketFeed &&
                 grouped.map(({ cat, meta, assets }) => {
                   if (
@@ -226,14 +246,14 @@ export function Dashboard() {
                       aria-labelledby={`heading-${cat}`}
                     >
                       <div className="mb-4 flex flex-wrap items-end justify-between gap-2 animate-fade-up">
-                        <div>
+                        <div className="min-w-0 max-w-full">
                           <h2
                             id={`heading-${cat}`}
-                            className="text-fluid-lg font-extrabold tracking-tight text-slate-50"
+                            className="font-display text-fluid-lg font-semibold tracking-tight text-text"
                           >
                             {meta.title}
                           </h2>
-                          <p className="mt-0.5 text-xs font-medium text-muted sm:text-sm">
+                          <p className="mt-0.5 max-w-2xl text-xs font-medium text-muted sm:text-sm">
                             {meta.subtitle}
                           </p>
                         </div>
@@ -242,7 +262,7 @@ export function Dashboard() {
                             <button
                               type="button"
                               onClick={() => setAddCryptoOpen(true)}
-                              className="pressable inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent/15 px-3 text-xs font-bold text-accent ring-1 ring-accent/35 hover:bg-accent/25"
+                              className="pressable inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-3.5 text-xs font-bold text-ink hover:brightness-110"
                             >
                               <span className="text-base leading-none" aria-hidden>
                                 +
@@ -251,16 +271,16 @@ export function Dashboard() {
                             </button>
                           )}
                           <span className="rounded-full bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] font-semibold text-muted ring-1 ring-border/50">
-                            {assets.length} widgets
+                            {assets.length} {assets.length === 1 ? 'chart' : 'charts'}
                           </span>
                         </div>
                       </div>
 
                       <div
                         className={
-                          cat === 'equity'
-                            ? 'grid gap-4'
-                            : 'grid gap-4 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-2'
+                          cat === 'equity' || cat === 'macro'
+                            ? 'grid min-w-0 gap-4'
+                            : 'grid min-w-0 gap-4 md:grid-cols-2'
                         }
                       >
                         {assets.map((asset) => (
@@ -288,7 +308,6 @@ export function Dashboard() {
                   )
                 })}
 
-              {/* Full-width portfolio below market charts */}
               {(section === 'dashboard' || section === 'macro') && (
                 <div className="border-t border-border/60 pt-8">
                   <PortfolioTracker variant="page" />

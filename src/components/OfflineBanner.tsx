@@ -17,13 +17,13 @@ export function OfflineBanner({ status, className }: Props) {
     <div
       role="status"
       aria-live="polite"
-      className={`flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200/95 sm:text-sm ${className ?? ''}`}
+      className={`flex items-start gap-2 rounded-xl border border-amber/30 bg-amber/10 px-3 py-2 text-xs text-amber sm:text-sm ${className ?? ''}`}
     >
       <span
-        className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-amber-400"
+        className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-amber"
         aria-hidden
       />
-      <span>{status.message}</span>
+      <span className="min-w-0">{status.message}</span>
     </div>
   )
 }

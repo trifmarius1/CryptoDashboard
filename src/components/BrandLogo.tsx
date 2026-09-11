@@ -9,7 +9,7 @@ interface Props {
 }
 
 /**
- * CryptoMacro brand — orbit + rising chart mark (SVG for crisp UI at any size).
+ * CryptoMacro brand — rising chart mark (SVG, sharp at any size).
  */
 export function BrandLogo({
   size = 40,
@@ -20,7 +20,7 @@ export function BrandLogo({
   return (
     <div className={clsx('flex min-w-0 items-center gap-2.5', className)}>
       <span
-        className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-accent/30 shadow-lg shadow-accent/15"
+        className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl ring-1 ring-accent/35 shadow-lg shadow-accent/10"
         style={{ width: size, height: size }}
       >
         <img
@@ -31,24 +31,20 @@ export function BrandLogo({
           className="h-full w-full object-cover"
           decoding="async"
         />
-        <span
-          className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-tr from-accent/10 to-sky-400/10"
-          aria-hidden
-        />
       </span>
       {withWordmark && (
         <div className="min-w-0">
           <div
             className={clsx(
-              'truncate font-extrabold tracking-tight text-slate-50',
-              compact ? 'text-sm' : 'text-[15px]',
+              'truncate font-semibold tracking-tight text-text',
+              compact ? 'text-sm' : 'font-display text-[1.05rem] leading-tight',
             )}
           >
             CryptoMacro
           </div>
           {!compact && (
             <div className="truncate text-[11px] font-medium text-muted">
-              Markets · Macro · Cycles
+              Live prices, explained simply
             </div>
           )}
         </div>

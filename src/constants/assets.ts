@@ -337,35 +337,35 @@ export function fearGreedLimit(tf: Timeframe): number {
 export const SECTION_META = {
   crypto: {
     title: 'Single Crypto Assets',
-    subtitle: 'USD pairs — real-time & historical · add any Binance coin',
+    subtitle: 'Bitcoin, Ethereum and more — prices in US dollars. Add any coin.',
   },
   equity: {
     title: 'Traditional Benchmarks',
-    subtitle: 'Equity risk-on correlation reference',
+    subtitle: 'Stock market reference (S&P 500) next to crypto',
   },
   aggregate: {
     title: 'Market Cap Aggregates & Dominance',
-    subtitle: 'TOTAL · TOTAL2 · TOTAL3 · BTC.D',
+    subtitle: 'How big crypto is overall, and Bitcoin’s share of it',
   },
   pair: {
     title: 'Bitcoin Trading Pairs',
-    subtitle: 'Relative strength vs BTC',
+    subtitle: 'Is ETH, SOL, or ADA stronger or weaker than Bitcoin?',
   },
   macro: {
     title: 'Industry Sentiment',
-    subtitle: 'Crypto Fear & Greed Index',
+    subtitle: 'Are traders fearful or greedy right now? (0–100)',
   },
 } as const
 
 export const COLORS = {
-  surface: '#060912',
-  surfaceElevated: '#0C1220',
-  surfaceCard: '#10182A',
-  border: '#243049',
-  bullish: '#34D399',
-  bearish: '#FB7185',
-  amber: '#FBBF24',
-  accent: '#2DD4BF',
-  muted: '#8B9BB4',
-  text: '#E8EEF8',
+  surface: '#12100E',
+  surfaceElevated: '#1C1915',
+  surfaceCard: '#241F1A',
+  border: '#3D362E',
+  bullish: '#3DDC97',
+  bearish: '#FF6B7A',
+  amber: '#F0B429',
+  accent: '#FF7A45',
+  muted: '#B5A99A',
+  text: '#F4EDE4',
 } as const

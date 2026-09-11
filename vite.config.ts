@@ -6,7 +6,23 @@ import tailwindcss from '@tailwindcss/vite'
 // GitHub Pages project site: https://<user>.github.io/CryptoDashboard/
 export default defineConfig({
   base: process.env.GITHUB_PAGES === 'true' ? '/CryptoDashboard/' : '/',
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'csp-upgrade-insecure-on-https',
+      transformIndexHtml(html) {
+        // Local HTTP (Playwright / Vite) must not upgrade to HTTPS — WebKit
+        // would fail with "SSL connect error" and render a blank page.
+        // GitHub Pages is HTTPS, so tighten CSP there.
+        if (process.env.GITHUB_PAGES !== 'true') return html
+        return html.replace(
+          "worker-src 'self' blob:;",
+          "worker-src 'self' blob:; upgrade-insecure-requests",
+        )
+      },
+    },
+  ],
   server: {
     port: 5173,
     host: true,

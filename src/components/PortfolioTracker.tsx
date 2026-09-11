@@ -5,14 +5,14 @@ import { formatFiat } from '../services/fxRates'
 import { formatPercent } from '../services/financialApi'
 
 const ALLOC_COLORS = [
-  '#2dd4bf',
-  '#38bdf8',
-  '#a78bfa',
-  '#fbbf24',
-  '#fb7185',
-  '#34d399',
+  '#ff7a45',
+  '#3ddc97',
+  '#7eb6ff',
+  '#f0b429',
+  '#ff6b7a',
+  '#c084fc',
   '#f472b6',
-  '#94a3b8',
+  '#a89f94',
 ]
 
 function AssetBadge({ symbol, name }: { symbol: string; name: string }) {
@@ -20,13 +20,13 @@ function AssetBadge({ symbol, name }: { symbol: string; name: string }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
       <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent/30 to-sky-500/20 font-mono text-[10px] font-extrabold text-accent ring-1 ring-accent/25"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent/35 to-amber/20 font-mono text-[10px] font-extrabold text-accent ring-1 ring-accent/25"
         title={name}
       >
         {letter}
       </span>
       <div className="min-w-0">
-        <div className="truncate text-sm font-semibold text-slate-50">{symbol}</div>
+        <div className="truncate text-sm font-semibold text-text">{symbol}</div>
         <div className="truncate text-[11px] text-muted">{name}</div>
       </div>
     </div>
@@ -195,7 +195,7 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
       id="portfolio-tracker"
       aria-label="Live portfolio tracker"
       className={clsx(
-        'card-lift flex flex-col gap-4 rounded-2xl border border-border/70 bg-surface-card/95 shadow-card backdrop-blur-md',
+        'card-lift flex min-w-0 flex-col gap-4 rounded-[1.25rem] border border-border/70 bg-surface-card/95 shadow-card backdrop-blur-md',
         isSidebar ? 'p-3' : 'p-3 sm:p-5',
         className,
       )}
@@ -203,11 +203,11 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
       {/* Header */}
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-base font-extrabold tracking-tight text-slate-50 sm:text-lg">
+          <h2 className="font-display text-base font-semibold tracking-tight text-text sm:text-lg">
             Live Portfolio Tracker
           </h2>
           <p className="text-[11px] text-muted sm:text-xs">
-            Local-only · updates with WebSocket ticks
+            Saved on this device only · updates with live prices
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -231,8 +231,8 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
                 className={clsx(
                   'min-h-9 min-w-11 rounded-lg px-2.5 text-xs font-bold transition-colors',
                   currency === c
-                    ? 'bg-accent/20 text-accent ring-1 ring-accent/40'
-                    : 'text-muted hover:text-slate-100',
+                    ? 'bg-accent text-ink'
+                    : 'text-muted hover:text-text',
                 )}
               >
                 {c === 'USD' ? '$ USD' : '€ EUR'}
@@ -248,7 +248,7 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
           <div className="text-[10px] font-bold uppercase tracking-wider text-muted">
             Total portfolio value
           </div>
-          <div className="mt-1 font-mono text-xl font-extrabold tabular-nums tracking-tight text-slate-50 sm:text-2xl">
+          <div className="mt-1 font-mono text-xl font-extrabold tabular-nums tracking-tight text-text sm:text-2xl">
             {fiat(summary.totalValueUsd)}
           </div>
           <div className="mt-0.5 text-[10px] text-muted">
@@ -267,7 +267,7 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
                 ? 'text-bullish'
                 : summary.totalPnl24hUsd < 0
                   ? 'text-bearish'
-                  : 'text-slate-50',
+                  : 'text-text',
             )}
           >
             {fiat(summary.totalPnl24hUsd, { signed: true })}
@@ -312,7 +312,7 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
                     className="h-2 w-2 rounded-full"
                     style={{ background: ALLOC_COLORS[i % ALLOC_COLORS.length] }}
                   />
-                  <span className="font-semibold text-slate-300">{r.asset.symbol}</span>
+                  <span className="font-semibold text-text-secondary">{r.asset.symbol}</span>
                   <span className="font-mono tabular-nums">{r.allocationPct.toFixed(1)}%</span>
                 </li>
               ))}
@@ -335,7 +335,7 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
             <select
               value={assetId}
               onChange={(e) => setAssetId(e.target.value)}
-              className="min-h-11 w-full rounded-lg border-0 bg-surface px-3 text-sm text-slate-100 ring-1 ring-border/70 focus:outline-none focus:ring-accent/50"
+              className="min-h-11 w-full rounded-lg border-0 bg-surface px-3 text-sm text-text ring-1 ring-border/70 focus:outline-none focus:ring-accent/50"
             >
               {portfolioAssets.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -354,7 +354,7 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
               placeholder="e.g. 0.5"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="min-h-11 w-full rounded-lg border-0 bg-surface px-3 font-mono text-sm text-slate-100 ring-1 ring-border/70 placeholder:text-muted/50 focus:outline-none focus:ring-accent/50"
+              className="min-h-11 w-full rounded-lg border-0 bg-surface px-3 font-mono text-sm text-text ring-1 ring-border/70 placeholder:text-muted/50 focus:outline-none focus:ring-accent/50"
             />
           </label>
           <label className="block min-w-0">
@@ -367,48 +367,46 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
               placeholder="e.g. 42000"
               value={avgBuy}
               onChange={(e) => setAvgBuy(e.target.value)}
-              className="min-h-11 w-full rounded-lg border-0 bg-surface px-3 font-mono text-sm text-slate-100 ring-1 ring-border/70 placeholder:text-muted/50 focus:outline-none focus:ring-accent/50"
+              className="min-h-11 w-full rounded-lg border-0 bg-surface px-3 font-mono text-sm text-text ring-1 ring-border/70 placeholder:text-muted/50 focus:outline-none focus:ring-accent/50"
             />
           </label>
         </div>
         {error && <p className="text-xs text-bearish">{error}</p>}
         <button
           type="submit"
-          className="min-h-11 w-full rounded-xl bg-accent/20 text-sm font-bold text-accent ring-1 ring-accent/40 transition-colors hover:bg-accent/30 sm:w-auto sm:px-6"
+          className="min-h-11 w-full rounded-xl bg-accent text-sm font-bold text-ink transition-colors hover:brightness-110 sm:w-auto sm:px-6"
         >
           Add to portfolio
         </button>
       </form>
 
-      {/* Holdings table */}
-      <div className="min-w-0 overflow-x-auto">
+      {/* Holdings: stacked cards on phones, table on md+ */}
+      <div className="min-w-0">
         {sortedRows.length === 0 ? (
           <p className="rounded-xl bg-white/[0.02] px-3 py-6 text-center text-sm text-muted ring-1 ring-border/40">
             No holdings yet — pick an asset and amount above.
           </p>
         ) : (
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-border/50 text-[10px] font-bold uppercase tracking-wider text-muted">
-                <th className="pb-2 pr-2 font-bold">Asset</th>
-                <th className="pb-2 pr-2 font-bold">Amount</th>
-                <th className="pb-2 pr-2 font-bold">Price</th>
-                <th className="pb-2 pr-2 font-bold">24h</th>
-                <th className="pb-2 pr-2 font-bold">Value</th>
-                <th className="pb-2 pr-2 font-bold">24h P&amp;L</th>
-                <th className="pb-2 font-bold" />
-              </tr>
-            </thead>
-            <tbody>
+          <>
+            <ul className="space-y-2 md:hidden">
               {sortedRows.map((r) => (
-                <tr
+                <li
                   key={r.holding.id}
-                  className="border-b border-border/30 align-middle last:border-0"
+                  className="rounded-2xl bg-surface-elevated/50 p-3 ring-1 ring-border/40"
                 >
-                  <td className="py-2.5 pr-2">
+                  <div className="flex items-start justify-between gap-2">
                     <AssetBadge symbol={r.asset.symbol} name={r.asset.name} />
-                  </td>
-                  <td className="py-2.5 pr-2">
+                    <button
+                      type="button"
+                      onClick={() => removeHolding(r.holding.id)}
+                      className="min-h-9 min-w-9 rounded-lg text-muted hover:bg-bearish/10 hover:text-bearish"
+                      aria-label={`Remove ${r.asset.symbol}`}
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <label className="mt-2 block text-[11px] text-muted">
+                    Amount
                     <input
                       type="number"
                       inputMode="decimal"
@@ -421,56 +419,144 @@ export function PortfolioTracker({ variant = 'page', className }: Props) {
                         const v = Number(e.target.value)
                         if (Number.isFinite(v)) updateHolding(r.holding.id, { amount: v })
                       }}
-                      className="w-24 min-h-9 rounded-md bg-surface px-2 font-mono text-xs tabular-nums ring-1 ring-border/50 focus:outline-none focus:ring-accent/40"
+                      className="mt-1 min-h-10 w-full rounded-md bg-surface px-2 font-mono text-sm tabular-nums ring-1 ring-border/50 focus:outline-none focus:ring-accent/40"
                     />
-                  </td>
-                  <td className="py-2.5 pr-2 font-mono text-xs tabular-nums text-slate-200">
-                    {fiat(r.priceUsd)}
-                  </td>
-                  <td
-                    className={clsx(
-                      'py-2.5 pr-2 font-mono text-xs font-semibold tabular-nums',
-                      r.changePercent24h > 0
-                        ? 'text-bullish'
-                        : r.changePercent24h < 0
-                          ? 'text-bearish'
-                          : 'text-muted',
-                    )}
-                  >
-                    {formatPercent(r.changePercent24h)}
-                  </td>
-                  <td className="py-2.5 pr-2 font-mono text-xs font-semibold tabular-nums text-slate-50">
-                    {fiat(r.valueUsd)}
-                    <div className="text-[10px] font-normal text-muted">
-                      {r.allocationPct.toFixed(1)}%
+                  </label>
+                  <dl className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <dt className="text-muted">Price</dt>
+                      <dd className="font-mono tabular-nums text-text-secondary">{fiat(r.priceUsd)}</dd>
                     </div>
-                  </td>
-                  <td
-                    className={clsx(
-                      'py-2.5 pr-2 font-mono text-xs font-semibold tabular-nums',
-                      r.pnl24hUsd > 0
-                        ? 'text-bullish'
-                        : r.pnl24hUsd < 0
-                          ? 'text-bearish'
-                          : 'text-muted',
-                    )}
-                  >
-                    {fiat(r.pnl24hUsd, { signed: true })}
-                  </td>
-                  <td className="py-2.5 text-right">
-                    <button
-                      type="button"
-                      onClick={() => removeHolding(r.holding.id)}
-                      className="min-h-9 min-w-9 rounded-lg text-muted hover:bg-bearish/10 hover:text-bearish"
-                      aria-label={`Remove ${r.asset.symbol}`}
-                    >
-                      ×
-                    </button>
-                  </td>
-                </tr>
+                    <div>
+                      <dt className="text-muted">24h</dt>
+                      <dd
+                        className={clsx(
+                          'font-mono font-semibold tabular-nums',
+                          r.changePercent24h > 0
+                            ? 'text-bullish'
+                            : r.changePercent24h < 0
+                              ? 'text-bearish'
+                              : 'text-muted',
+                        )}
+                      >
+                        {formatPercent(r.changePercent24h)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">Value</dt>
+                      <dd className="font-mono font-semibold tabular-nums text-text">
+                        {fiat(r.valueUsd)}
+                        <span className="ml-1 text-[10px] font-normal text-muted">
+                          {r.allocationPct.toFixed(1)}%
+                        </span>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">24h P&amp;L</dt>
+                      <dd
+                        className={clsx(
+                          'font-mono font-semibold tabular-nums',
+                          r.pnl24hUsd > 0
+                            ? 'text-bullish'
+                            : r.pnl24hUsd < 0
+                              ? 'text-bearish'
+                              : 'text-muted',
+                        )}
+                      >
+                        {fiat(r.pnl24hUsd, { signed: true })}
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+            <div className="hidden min-w-0 overflow-x-auto md:block">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border/50 text-[10px] font-bold uppercase tracking-wider text-muted">
+                    <th className="pb-2 pr-2 font-bold">Asset</th>
+                    <th className="pb-2 pr-2 font-bold">Amount</th>
+                    <th className="pb-2 pr-2 font-bold">Price</th>
+                    <th className="pb-2 pr-2 font-bold">24h</th>
+                    <th className="pb-2 pr-2 font-bold">Value</th>
+                    <th className="pb-2 pr-2 font-bold">24h P&amp;L</th>
+                    <th className="pb-2 font-bold" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {sortedRows.map((r) => (
+                    <tr
+                      key={r.holding.id}
+                      className="border-b border-border/30 align-middle last:border-0"
+                    >
+                      <td className="py-2.5 pr-2">
+                        <AssetBadge symbol={r.asset.symbol} name={r.asset.name} />
+                      </td>
+                      <td className="py-2.5 pr-2">
+                        <input
+                          type="number"
+                          inputMode="decimal"
+                          step="any"
+                          min="0"
+                          defaultValue={r.holding.amount}
+                          key={`${r.holding.id}-${r.holding.amount}-md`}
+                          aria-label={`Amount of ${r.asset.symbol}`}
+                          onBlur={(e) => {
+                            const v = Number(e.target.value)
+                            if (Number.isFinite(v)) updateHolding(r.holding.id, { amount: v })
+                          }}
+                          className="w-24 min-h-9 rounded-md bg-surface px-2 font-mono text-xs tabular-nums ring-1 ring-border/50 focus:outline-none focus:ring-accent/40"
+                        />
+                      </td>
+                      <td className="py-2.5 pr-2 font-mono text-xs tabular-nums text-text-secondary">
+                        {fiat(r.priceUsd)}
+                      </td>
+                      <td
+                        className={clsx(
+                          'py-2.5 pr-2 font-mono text-xs font-semibold tabular-nums',
+                          r.changePercent24h > 0
+                            ? 'text-bullish'
+                            : r.changePercent24h < 0
+                              ? 'text-bearish'
+                              : 'text-muted',
+                        )}
+                      >
+                        {formatPercent(r.changePercent24h)}
+                      </td>
+                      <td className="py-2.5 pr-2 font-mono text-xs font-semibold tabular-nums text-text">
+                        {fiat(r.valueUsd)}
+                        <div className="text-[10px] font-normal text-muted">
+                          {r.allocationPct.toFixed(1)}%
+                        </div>
+                      </td>
+                      <td
+                        className={clsx(
+                          'py-2.5 pr-2 font-mono text-xs font-semibold tabular-nums',
+                          r.pnl24hUsd > 0
+                            ? 'text-bullish'
+                            : r.pnl24hUsd < 0
+                              ? 'text-bearish'
+                              : 'text-muted',
+                        )}
+                      >
+                        {fiat(r.pnl24hUsd, { signed: true })}
+                      </td>
+                      <td className="py-2.5 text-right">
+                        <button
+                          type="button"
+                          onClick={() => removeHolding(r.holding.id)}
+                          className="min-h-9 min-w-9 rounded-lg text-muted hover:bg-bearish/10 hover:text-bearish"
+                          aria-label={`Remove ${r.asset.symbol}`}
+                        >
+                          ×
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

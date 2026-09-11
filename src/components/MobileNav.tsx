@@ -77,26 +77,30 @@ const TABS: {
 export function MobileNav({ active, onChange }: Props) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl md:hidden"
+      className="mobile-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-surface/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl md:hidden"
       aria-label="Primary"
+      style={{
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)',
+      }}
     >
-      <ul className="grid h-[calc(4rem+env(safe-area-inset-bottom))] grid-cols-4 px-0.5">
+      <ul className="grid h-[calc(3.75rem+env(safe-area-inset-bottom))] grid-cols-4 px-0.5">
         {TABS.map((tab) => {
           const isActive = active === tab.id
           return (
-            <li key={tab.id}>
+            <li key={tab.id} className="min-w-0">
               <button
                 type="button"
                 onClick={() => onChange(tab.id)}
                 className={clsx(
-                  'pressable flex h-full min-h-11 w-full touch-manipulation flex-col items-center justify-center gap-0.5 text-[9px] font-bold tracking-wide sm:text-[10px]',
-                  isActive ? 'text-accent' : 'text-muted hover:text-slate-200',
+                  'pressable flex h-full min-h-11 w-full min-w-0 touch-manipulation flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] font-semibold tracking-wide',
+                  isActive ? 'text-accent' : 'text-muted hover:text-text',
                 )}
                 aria-current={isActive ? 'page' : undefined}
               >
                 <span
                   className={clsx(
-                    'flex h-8 w-8 items-center justify-center rounded-xl transition-all duration-200',
+                    'flex h-8 w-8 items-center justify-center rounded-2xl transition-all duration-200',
                     isActive
                       ? 'bg-accent/15 text-accent shadow-glow scale-105'
                       : 'text-current',
@@ -104,7 +108,7 @@ export function MobileNav({ active, onChange }: Props) {
                 >
                   {tab.icon(isActive)}
                 </span>
-                {tab.label}
+                <span className="max-w-full truncate">{tab.label}</span>
               </button>
             </li>
           )

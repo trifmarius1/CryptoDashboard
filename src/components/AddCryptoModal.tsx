@@ -106,7 +106,7 @@ export function AddCryptoModal({ open, onClose, onAdded }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/65 backdrop-blur-sm animate-fade-in sm:items-center"
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 backdrop-blur-sm animate-fade-in sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-crypto-title"
@@ -117,22 +117,22 @@ export function AddCryptoModal({ open, onClose, onAdded }: Props) {
       }}
     >
       <div
-        className="relative z-[1] flex max-h-[min(85dvh,640px)] w-full max-w-lg flex-col rounded-t-2xl border border-border/70 bg-surface-card shadow-card sm:rounded-2xl animate-fade-up"
+        className="relative z-[1] flex max-h-[min(85dvh,640px)] w-full max-w-lg flex-col rounded-t-3xl border border-border/70 bg-surface-card shadow-card sm:rounded-3xl animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-start justify-between gap-3 border-b border-border/50 px-4 py-3">
           <div>
-            <h2 id="add-crypto-title" className="text-base font-extrabold text-slate-50">
+            <h2 id="add-crypto-title" className="font-display text-base font-semibold text-text">
               Add crypto asset
             </h2>
             <p className="text-xs text-muted">
-              Full Binance USDT list · same charts as BTC / ETH
+              Search any USDT coin. It gets the same chart as Bitcoin.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="pressable min-h-10 min-w-10 rounded-lg text-muted hover:bg-white/5 hover:text-slate-100"
+            className="pressable min-h-10 min-w-10 rounded-lg text-muted hover:bg-white/5 hover:text-text"
             aria-label="Close"
             data-testid="add-crypto-close"
           >
@@ -149,7 +149,7 @@ export function AddCryptoModal({ open, onClose, onAdded }: Props) {
               placeholder="Search e.g. DOGE, LINK, AVAX…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="min-h-11 w-full rounded-xl border-0 bg-surface px-3 text-sm text-slate-100 ring-1 ring-border/70 placeholder:text-muted/60 focus:outline-none focus:ring-accent/50"
+              className="min-h-11 w-full rounded-xl border-0 bg-surface px-3 text-sm text-text ring-1 ring-border/70 placeholder:text-muted/60 focus:outline-none focus:ring-accent/50"
             />
           </label>
           <p className="mt-1.5 text-[11px] text-muted">
@@ -196,7 +196,7 @@ export function AddCryptoModal({ open, onClose, onAdded }: Props) {
                     {coin.baseAsset.slice(0, 4)}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-sm font-semibold text-slate-100">
+                    <span className="block font-mono text-sm font-semibold text-text">
                       {coin.baseAsset}
                       <span className="text-muted">/USD</span>
                     </span>
@@ -207,7 +207,7 @@ export function AddCryptoModal({ open, onClose, onAdded }: Props) {
                       'shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold',
                       already
                         ? 'bg-white/5 text-muted'
-                        : 'bg-accent/15 text-accent ring-1 ring-accent/30',
+                        : 'bg-accent text-ink',
                     )}
                   >
                     {already ? 'Added' : 'Add'}

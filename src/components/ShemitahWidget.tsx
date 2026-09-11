@@ -42,12 +42,12 @@ export function ShemitahWidget() {
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-400/90">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber">
             Macro Financial Cycles
           </p>
           <h2
             id="shemitah-heading"
-            className="mt-1 text-fluid-xl font-bold tracking-tight text-slate-50"
+            className="font-display mt-1 text-fluid-xl font-semibold tracking-tight text-text"
           >
             Shemitah 7-Year Cycle Overlay
           </h2>
@@ -109,7 +109,7 @@ export function ShemitahWidget() {
       </div>
 
       {/* Intelligence panel */}
-      <div className="rounded-2xl border border-border/70 bg-surface-card/90 p-4 sm:p-5">
+      <div className="rounded-[1.25rem] border border-border/70 bg-surface-card/90 p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap gap-2">
           <TabBtn active={tab === 'rules'} onClick={() => setTab('rules')}>
             When to Invest / Capital Preservation
@@ -122,7 +122,7 @@ export function ShemitahWidget() {
         {tab === 'rules' ? (
           <div className="grid gap-4 md:grid-cols-2">
             <GuideCard title="Historical entry windows" tone="bull">
-              <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
+              <ul className="space-y-2 text-sm leading-relaxed text-text-secondary">
                 {guidance.investWindows.map((t) => (
                   <li key={t} className="flex gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bullish" />
@@ -132,7 +132,7 @@ export function ShemitahWidget() {
               </ul>
             </GuideCard>
             <GuideCard title="Risk-off windows" tone="bear">
-              <ul className="space-y-2 text-sm leading-relaxed text-slate-300">
+              <ul className="space-y-2 text-sm leading-relaxed text-text-secondary">
                 {guidance.riskOffWindows.map((t) => (
                   <li key={t} className="flex gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bearish" />
@@ -183,7 +183,7 @@ function Stat({
   tone: 'bull' | 'bear' | 'neutral'
 }) {
   const color =
-    tone === 'bull' ? 'text-bullish' : tone === 'bear' ? 'text-bearish' : 'text-slate-100'
+    tone === 'bull' ? 'text-bullish' : tone === 'bear' ? 'text-bearish' : 'text-text'
   return (
     <div className="rounded-xl border border-border/60 bg-surface-elevated/50 p-3">
       <div className="text-[10px] uppercase tracking-wider text-muted sm:text-[11px]">
@@ -211,8 +211,8 @@ function TabBtn({
       onClick={onClick}
       className={`min-h-11 touch-manipulation rounded-lg px-3 text-xs font-semibold transition-colors sm:text-sm ${
         active
-          ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/40'
-          : 'bg-surface-elevated text-muted ring-1 ring-border hover:text-slate-100'
+          ? 'bg-amber/20 text-amber ring-1 ring-amber/40'
+          : 'bg-surface-elevated text-muted ring-1 ring-border hover:text-text'
       }`}
     >
       {children}
@@ -237,7 +237,7 @@ function GuideCard({
           : 'border-bearish/25 bg-bearish/5'
       }`}
     >
-      <h3 className="mb-2 text-sm font-semibold text-slate-100">{title}</h3>
+      <h3 className="mb-2 text-sm font-semibold text-text">{title}</h3>
       {children}
     </div>
   )
